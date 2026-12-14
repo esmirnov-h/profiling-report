@@ -16,6 +16,7 @@ import { fetchReportBytes } from './fetchReportBytes.ts'
 import { DICTS, formatMessage, NS, type Translate } from './i18n.ts'
 import { basename } from './pathBrowser.ts'
 import { NpuRepPreview } from './NpuRepPreview.tsx'
+import { registerReportTab, startReportAutoOpen, type ReportTabsContext } from './ReportTabs.tsx'
 import { sessionRemoteOf, type SessionRemoteBridge } from './remoteSession.ts'
 import css from './styles.css'
 
@@ -616,6 +617,12 @@ function apply(ctx: ClientContext): void {
     registerMeta(ctx, documentPreviews, t)
     registerCompareMeta(ctx, documentPreviews, t)
   })
+
+  // Profiling reports published by `npu_rep_stage` / `npu_rep_report` open
+  // themselves in the right sidebar; when the host exposes no sidebar-right
+  // surface this is a no-op.
+  const reportTabs = registerReportTab(ctx as unknown as ReportTabsContext, t)
+  startReportAutoOpen(ctx as unknown as ReportTabsContext, reportTabs)
 }
 
 module.exports = {

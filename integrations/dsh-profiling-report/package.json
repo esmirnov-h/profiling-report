@@ -57,7 +57,8 @@
     "register": "dsh plugin --profile web add .",
     "unregister": "dsh plugin --profile web remove dsh-profiling-report",
     "prepare": "pnpm run build:all",
-    "pack:bundle": "pnpm pack --pack-destination ."
+    "pack:bundle": "pnpm pack --pack-destination .",
+    "stage": "node scripts/stage-npu-rep.mjs"
   },
   "dsh": {
     "bundle": {
