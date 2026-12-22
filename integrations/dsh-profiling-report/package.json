@@ -17,8 +17,8 @@
   "type": "module",
   "packageManager": "pnpm@10.33.0",
   "engines": {
-    "node": "^20.18.0 || ^22.19.0 || >=24.0.0",
-    "dsh": ">=0.2.2-rc.1"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.3.0-rc.4 <0.4.0"
   },
   "main": "lib/index.js",
   "exports": {
@@ -76,20 +76,20 @@
     }
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-tools": ">=0.2.2-rc.1"
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-tools": ">=0.3.0-rc.4 <0.4.0"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "~4.1.0",
-    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
     "@sudu-ide/code-review": "0.0.134-ascendc8",
     "@sudu-ide/types": "0.0.134-ascendc8",
     "@types/node": "^22.20.0",
-    "@types/react": "^18.3.31",
+    "@types/react": "~19.3.0",
     "@types/sql.js": "^1.4.11",
     "@vitejs/plugin-vue": "6.0.8",
     "esbuild": "^0.28.2",
-    "react": "^18.3.1",
+    "react": "^19.3.1",
     "sql.js": "1.15.0",
     "tsx": "^4.20.5",
     "typescript": "~5.9.0",

@@ -85,7 +85,7 @@ async function dsh(args, env) {
   } catch {
     // no local dsh binary
   }
-  return run('npx', ['--yes', '@deepseek-ai/dsh@0.2.2-rc.5', ...args], env)
+  return run('npx', ['--yes', '@deepseek-ai/dsh@0.3.0-rc.4', ...args], env)
 }
 
 let hasDsh = false
