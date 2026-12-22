@@ -56,7 +56,7 @@
     "vendor:check": "node scripts/vendor-check.mjs",
     "register": "dsh plugin --profile web add .",
     "unregister": "dsh plugin --profile web remove dsh-profiling-report",
-    "prepare": "pnpm run build:all",
+    "prepare": "node scripts/build.mjs",
     "pack:bundle": "pnpm pack --pack-destination .",
     "stage": "node scripts/stage-npu-rep.mjs"
   },
@@ -68,6 +68,7 @@
       "inject": [
         "@deepseek-ai/dsh-client-locale",
         "@deepseek-ai/dsh-client-ui-sidebar-documentpreview",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
         "@deepseek-ai/dsh-api-session-controller",
         "@deepseek-ai/dsh-client-connection"
       ],

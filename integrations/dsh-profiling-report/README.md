@@ -10,8 +10,8 @@ The Cordis React client stays purity-clean (`react` only). The Vue library ships
 | Tool `npu_rep_open` | Model-callable open of a report in the sidebar (native viewer), triggered by "open <report>" |
 | Tool `npu_rep_compare` | Model-callable A/B comparison: opens the native sidebar with the baseline seeded and renders a comparison card in the chat. Optional `operator` accepts a baseline operator id or display label; unknown operators are rejected. |
 | Tool `npu_rep_html` | Model-callable convert to a sibling `.html` file (share/export) |
-| Tool `npu_rep_stage` | Stage each measured `.npu-rep` into `<workspace>/.dsh-profiling-report/inbox/`; the watcher converts it and opens a right-sidebar tab automatically |
-| Tool `npu_rep_report` | Publish an ad-hoc baseline/candidate pair to the right sidebar |
+| Tool `npu_rep_stage` | Stage each measured `.npu-rep` into `<workspace>/.dsh-profiling-report/inbox/`; the watcher converts it for the report registry |
+| Tool `npu_rep_report` | Publish an ad-hoc baseline/candidate pair explicitly |
 | CannWork bridge | Report buttons → confirm → `remote.session.prompt` (queue) |
 | Bundled skill | `skills/npu-rep-html/` (optional; **not** installed by `dsh plugin add`) |
 
@@ -21,7 +21,7 @@ Sidebar chrome and tool cards ship en / zh / ru dictionaries; the report viewer 
 
 **Baseline comparison (对比基线).** The native sidebar preview carries the same host contract as the exported HTML shell: the report toolbar's add-baseline control → **Add report file** → pick a `.npu-rep` / `.rep` baseline → **Compare baselines**. A browsed baseline is compared exactly as measured (its own metrics and operator list); the demo fixture seeding applies only to the web hosts' `/data/*` demo list.
 
-## Automatic sidebar reports
+## Run-inbox reports
 
 A report tab must belong to exactly one operator run, so the plugin does **not** scan whole
 workspaces. It watches a per-workspace run inbox and publishes what is staged there:
@@ -40,9 +40,11 @@ node scripts/stage-npu-rep.mjs --input measurement.npu-rep --operator exp --labe
 # -> <workspace>/.dsh-profiling-report/inbox/20261210T164520Z-5090a5fb-exp__candidate.npu-rep
 ```
 
-Within about five seconds the host converts that archive to a self-contained HTML report beside it,
-registers it, and the browser half opens one right-sidebar tab. Tabs are titled
-`<operator> | <time> | <label>`, so a tab can never be mistaken for another operator or session.
+Within about five seconds the host converts that archive to a self-contained HTML report beside it
+and registers it. When used inside CANN Workbench the browser half does not open new right-sidebar
+report tabs automatically; restored report tabs are closed so the task's Performance analysis →
+Report view remains visible. Registering a report still keeps the operator, time and label in its
+identity, so reports never mix between operators or sessions.
 
 - **What is watched:** only `<workspace>/.dsh-profiling-report/inbox/` for workspaces in DSH's
   registry. Nothing else in a workspace is published — not fixtures, not other operators'
@@ -57,8 +59,8 @@ registers it, and the browser half opens one right-sidebar tab. Tabs are titled
 - **Explicit publishing** stays available through `npu_rep_report` for an ad-hoc pair.
 - **Lifetime:** the registry is process-local; after a restart the first scan republishes the inbox.
 - **Load boundaries:** the host half (watcher, routes, tool) loads when the profile starts — a
-  rebuild needs a profile restart. The browser half (tab type and its polling) loads with the page —
-  refresh once after a rebuild.
+  rebuild needs a profile restart. The browser half (document preview and sidebar wiring) loads
+  with the page — refresh once after a rebuild.
 Diagnostics for both halves land in `<tmp>/dsh-profiling-report/`: `host-watch.jsonl` records the
 resolved roots, scans and publications; `client-status.jsonl` records whether the browser found the
 sidebar services (`{"phase":"register","tabs":true,"right":true}`).
