@@ -15,7 +15,7 @@ test('resolves remote through nested inject instead of a guarded direct read', a
   let resolveScope: ((scope: RemoteSessionContext) => void) | undefined
   const ctx: RemoteSessionContext = {
     inject(deps, callback) {
-      assert.deepEqual(deps, ['remote'])
+      assert.deepEqual(deps, ['remote', 'remote.session'])
       resolveScope = callback
     },
     get() {

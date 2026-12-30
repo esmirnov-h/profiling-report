@@ -5,7 +5,7 @@
  * inject set: reading `ctx.get('remote').session` throws
  * `cannot get property "remote.session" without inject` and aborts the whole
  * client activation, so the document preview never registers. Nested inject
- * waits for `remote` without parking the outer fiber; the returned getter
+ * waits for `remote` and its `remote.session` capability without parking the outer fiber; the returned getter
  * keeps the bridge available once the scope resolves.
  */
 import type { PromptSession } from './NpuRepPreview.tsx'
@@ -90,7 +90,7 @@ export function sessionRemoteOf(ctx: RemoteSessionContext): () => SessionRemoteB
   }
 
   if (typeof ctx.inject === 'function') {
-    ctx.inject(['remote'], (scope) => {
+    ctx.inject(['remote', 'remote.session'], (scope) => {
       const remote = (scope as RemoteSessionContext & { remote?: RemoteService }).remote
       set(remote && typeof remote.session?.prompt === 'function' ? remote.session : undefined)
     })
